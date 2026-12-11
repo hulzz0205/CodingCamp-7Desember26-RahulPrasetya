@@ -1,120 +1,288 @@
-:root {
-  --bg: #f4f6f8;
-  --card: #ffffff;
-  --text: #1f2937;
-  --muted: #6b7280;
+/* ============================================
+   Expense & Budget Visualizer - stylesheet
+   Mobile-first, tema via data-theme pada <html>
+   ============================================ */
+
+/* ----- Tema ----- */
+:root,
+html[data-theme="light"] {
+  --bg: #f4f5f7;
+  --surface: #ffffff;
+  --text: #1f2430;
+  --text-muted: #6b7280;
+  --border: #e2e5ea;
   --primary: #2563eb;
+  --primary-text: #ffffff;
   --danger: #dc2626;
-  --border: #e5e7eb;
+  --success: #16a34a;
+  --warning-bg: #fee2e2;
+  --warning-text: #991b1b;
+  --badge-bg: #eef2ff;
+  --badge-text: #3730a3;
+  --shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
 }
 
-* {
-  box-sizing: border-box;
+html[data-theme="dark"] {
+  --bg: #12141c;
+  --surface: #1c1f2b;
+  --text: #e8eaf0;
+  --text-muted: #9aa1ad;
+  --border: #2c3140;
+  --primary: #3b82f6;
+  --primary-text: #0b1020;
+  --danger: #f87171;
+  --success: #4ade80;
+  --warning-bg: #3a1d1d;
+  --warning-text: #fca5a5;
+  --badge-bg: #27304d;
+  --badge-text: #c7d2fe;
+  --shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
 }
+
+/* ----- Dasar ----- */
+* { box-sizing: border-box; }
 
 body {
   margin: 0;
-  font-family: system-ui, -apple-system, sans-serif;
+  font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
   background: var(--bg);
   color: var(--text);
+  line-height: 1.5;
 }
 
-.container {
-  max-width: 900px;
-  margin: 0 auto;
-  padding: 16px;
+h1 { font-size: 1.25rem; margin: 0; }
+h2 { font-size: 1rem; margin: 0 0 0.75rem; }
+
+.visually-hidden {
+  position: absolute;
+  width: 1px; height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
 }
 
-header {
-  text-align: center;
-  margin-bottom: 20px;
+/* ----- Header ----- */
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.9rem 1rem;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 10;
 }
 
-.balance-card {
-  background: var(--card);
+.icon-btn {
+  background: none;
   border: 1px solid var(--border);
-  border-radius: 10px;
-  padding: 16px;
-  margin-top: 12px;
+  border-radius: 8px;
+  font-size: 1.1rem;
+  padding: 0.35rem 0.6rem;
+  cursor: pointer;
+  line-height: 1;
 }
 
-.balance-card .label {
-  display: block;
-  font-size: 0.75rem;
-  color: var(--muted);
-  letter-spacing: 0.05em;
+/* ----- Layout ----- */
+.layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  padding: 1rem;
+  max-width: 960px;
+  margin: 0 auto;
 }
 
-#total-balance {
+@media (min-width: 768px) {
+  .layout { grid-template-columns: 1fr 1fr; align-items: start; }
+}
+
+.column { display: grid; gap: 1rem; }
+
+/* ----- Kartu ----- */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1rem;
+  box-shadow: var(--shadow);
+}
+
+/* ----- Saldo ----- */
+.balance-card { text-align: center; }
+
+.balance-label {
+  margin: 0;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+}
+
+.balance-value {
+  margin: 0.25rem 0;
   font-size: 2rem;
   font-weight: 700;
-  color: var(--primary);
-  margin-top: 4px;
 }
 
-.card {
-  background: var(--card);
+.balance-card.over-limit {
+  border-color: var(--danger);
+  background: var(--warning-bg);
+}
+
+.balance-card.over-limit .balance-value { color: var(--warning-text); }
+
+.balance-hint {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+/* ----- Form ----- */
+.field {
+  display: block;
+  margin-bottom: 0.75rem;
+  font-size: 0.85rem;
+}
+
+.field span { display: block; margin-bottom: 0.25rem; color: var(--text-muted); }
+
+.input {
+  width: 100%;
+  padding: 0.55rem 0.7rem;
   border: 1px solid var(--border);
-  border-radius: 10px;
-  padding: 16px;
-  margin-bottom: 16px;
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 0.95rem;
 }
 
-form {
+.input:focus {
+  outline: 2px solid var(--primary);
+  outline-offset: 1px;
+}
+
+.input-sm { padding: 0.35rem 0.5rem; font-size: 0.85rem; width: auto; }
+
+.inline-form {
   display: flex;
-  flex-direction: column;
-  gap: 10px;
+  gap: 0.5rem;
+  flex-wrap: wrap;
 }
 
-input, select, button {
-  padding: 10px 12px;
-  border-radius: 6px;
-  border: 1px solid var(--border);
-  font-size: 1rem;
-}
+.inline-form .input { flex: 1; min-width: 9rem; }
 
-button[type="submit"] {
-  background: var(--primary);
-  color: #fff;
+.limit-status { margin: 0.6rem 0 0; font-size: 0.85rem; color: var(--text-muted); }
+.limit-status.over { color: var(--warning-text); font-weight: 600; }
+
+.btn {
   border: none;
-  font-weight: 600;
+  border-radius: 8px;
+  padding: 0.6rem 1rem;
+  font-size: 0.95rem;
   cursor: pointer;
 }
 
-.grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 16px;
+.btn-primary { background: var(--primary); color: var(--primary-text); width: 100%; }
+.btn-primary:hover { filter: brightness(1.08); }
+
+.btn-secondary {
+  background: var(--bg);
+  color: var(--text);
+  border: 1px solid var(--border);
 }
 
-@media (min-width: 720px) {
-  .grid {
-    grid-template-columns: 1fr 1fr;
-  }
+.form-error {
+  margin: 0 0 0.75rem;
+  font-size: 0.85rem;
+  color: var(--danger);
+}
+
+/* ----- Chart ----- */
+.chart-wrap {
+  position: relative;
+  max-width: 320px;
+  margin: 0 auto;
+}
+
+/* ----- Daftar transaksi ----- */
+.list-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-wrap: wrap;
 }
 
 .transaction-list {
   list-style: none;
+  margin: 0.75rem 0 0;
   padding: 0;
-  margin: 0;
-  max-height: 280px;
+  max-height: 340px;
   overflow-y: auto;
+  display: grid;
+  gap: 0.5rem;
 }
 
 .transaction-item {
   display: flex;
-  justify-content: space-between;
   align-items: center;
-  padding: 10px 0;
-  border-bottom: 1px solid var(--border);
+  gap: 0.75rem;
+  padding: 0.6rem 0.7rem;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg);
 }
 
+.transaction-item.over-limit { border-color: var(--danger); }
+
+.transaction-info { flex: 1; min-width: 0; }
+
+.transaction-name {
+  margin: 0;
+  font-weight: 600;
+  font-size: 0.95rem;
+  overflow-wrap: break-word;
+}
+
+.transaction-meta {
+  margin: 0.15rem 0 0;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.transaction-meta .badge {
+  display: inline-block;
+  background: var(--badge-bg);
+  color: var(--badge-text);
+  border-radius: 999px;
+  padding: 0.05rem 0.5rem;
+  font-size: 0.72rem;
+}
+
+.transaction-amount {
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.transaction-amount.over-limit { color: var(--danger); }
+
 .delete-btn {
-  background: var(--danger);
-  color: #fff;
-  border: none;
-  padding: 6px 10px;
-  border-radius: 6px;
+  background: none;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--danger);
   cursor: pointer;
-  font-size: 0.85rem;
+  padding: 0.3rem 0.55rem;
+  font-size: 0.9rem;
+  line-height: 1;
+}
+
+.delete-btn:hover { background: var(--warning-bg); }
+
+.empty-note {
+  margin: 0.75rem 0 0;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  text-align: center;
 }

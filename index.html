@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<<<<<<< HEAD
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -53,3 +54,105 @@
   <script src="js/app.js"></script>
 </body>
 </html>
+=======
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Expense &amp; Budget Visualizer</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="app-header">
+    <h1>Expense &amp; Budget Visualizer</h1>
+    <button id="themeToggle" class="icon-btn" type="button" aria-label="Ganti tema gelap/terang">
+      <span id="themeIcon">🌙</span>
+    </button>
+  </header>
+
+  <main class="layout">
+    <!-- Kolom kiri: saldo, form, pengaturan -->
+    <section class="column">
+
+      <!-- Total Balance -->
+      <article class="card balance-card" id="balanceCard">
+        <p class="balance-label">Total Pengeluaran</p>
+        <p class="balance-value" id="totalBalance">Rp 0</p>
+        <p class="balance-hint" id="balanceHint">Belum ada transaksi.</p>
+      </article>
+
+      <!-- Optional challenge 3: limit pengeluaran -->
+      <article class="card">
+        <h2>Batas Pengeluaran</h2>
+        <form id="limitForm" class="inline-form" novalidate>
+          <input
+            type="number" id="limitInput" class="input" min="0" step="100"
+            placeholder="Contoh: 1000000" aria-label="Batas pengeluaran" />
+          <button type="submit" class="btn btn-secondary">Simpan Limit</button>
+        </form>
+        <p class="limit-status" id="limitStatus">Limit belum ditetapkan.</p>
+      </article>
+
+      <!-- Input Form -->
+      <article class="card">
+        <h2>Tambah Transaksi</h2>
+        <form id="transactionForm" novalidate>
+          <label class="field">
+            <span>Nama Item</span>
+            <input type="text" id="itemName" class="input" placeholder="Contoh: Kopi pagi" autocomplete="off" />
+          </label>
+          <label class="field">
+            <span>Nominal (Rp)</span>
+            <input type="number" id="itemAmount" class="input" placeholder="Contoh: 25000" min="1" step="1" />
+          </label>
+          <label class="field">
+            <span>Kategori</span>
+            <select id="itemCategory" class="input">
+              <option value="" disabled selected>Pilih kategori</option>
+              <option value="Food">Food</option>
+              <option value="Transport">Transport</option>
+              <option value="Fun">Fun</option>
+            </select>
+          </label>
+          <p class="form-error" id="formError" role="alert" hidden></p>
+          <button type="submit" class="btn btn-primary">Tambah</button>
+        </form>
+      </article>
+    </section>
+
+    <!-- Kolom kanan: chart dan daftar transaksi -->
+    <section class="column">
+
+      <!-- Visual Chart -->
+      <article class="card">
+        <h2>Distribusi Pengeluaran</h2>
+        <div class="chart-wrap">
+          <canvas id="expenseChart" aria-label="Pie chart pengeluaran per kategori" role="img"></canvas>
+        </div>
+      </article>
+
+      <!-- Optional challenge 1: sort -->
+      <article class="card">
+        <div class="list-header">
+          <h2>Daftar Transaksi</h2>
+          <label class="sort-field">
+            <span class="visually-hidden">Urutkan</span>
+            <select id="sortSelect" class="input input-sm">
+              <option value="newest">Terbaru</option>
+              <option value="amount-desc">Nominal tertinggi</option>
+              <option value="amount-asc">Nominal terendah</option>
+              <option value="category">Kategori (A-Z)</option>
+            </select>
+          </label>
+        </div>
+        <ul class="transaction-list" id="transactionList"></ul>
+        <p class="empty-note" id="emptyNote">Belum ada transaksi. Tambahkan item pertama Anda.</p>
+      </article>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
+>>>>>>> 72f0401 (Build Expense & Budget Visualizer with 3 optional challenges)
